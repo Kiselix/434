@@ -3,7 +3,7 @@ import time
 import uuid
 from datetime import datetime, timezone
 
-ADMIN_ID = [5251301969, 5090782882]
+ADMIN_ID = 5090782882
 PLANS = {'month': (100, 30), 'year': (1000, 365)}
 
 def date_text(ts):
