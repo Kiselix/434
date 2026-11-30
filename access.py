@@ -35,14 +35,14 @@ class Access:
         return end
 
     def allowed(self, uid, draft=None):
-        if uid == ADMIN_ID or self.until(uid) > time.time():
+        if uid in ADMIN_IDS or self.is_vip(uid) or self.until(uid) > time.time():
             return True
         self.touch(uid)
         trial = self.db.execute('SELECT trial FROM accounts WHERE uid=?', (uid,)).fetchone()[0]
         return trial is None or (draft is not None and trial == draft.get('post_id'))
 
     def consume_trial(self, uid, draft):
-        if uid == ADMIN_ID or self.until(uid) > time.time():
+        if uid in ADMIN_IDS or self.is_vip(uid) or self.until(uid) > time.time():
             return
         self.touch(uid)
         with self.db:
