@@ -1,7 +1,7 @@
 """Telegram photo-album bot. Python 3.10+, standard library only."""
 # Вставьте НОВЫЙ токен из @BotFather между кавычками и сохраните файл.
 # Не публикуйте файл с заполненным токеном.
-BOT_TOKEN = "9108857482:AAGCsYDw0ED4fYfL0hzqgYrSRCzjgpiOmgA"
+BOT_TOKEN = "9108857482:AAGFAl76Du7T6VcgYzLoCdIQN1aD9jm8wwE"
 
 import json
 import logging
