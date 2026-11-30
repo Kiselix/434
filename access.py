@@ -6,7 +6,6 @@ from datetime import datetime, timezone
 ADMIN_ID = [5251301969, 5090782882]
 PLANS = {'month': (100, 30), 'year': (1000, 365)}
 
-
 def date_text(ts):
     return datetime.fromtimestamp(ts, timezone.utc).strftime('%d.%m.%Y %H:%M UTC')
 
@@ -35,14 +34,14 @@ class Access:
         return end
 
     def allowed(self, uid, draft=None):
-        if uid in ADMIN_ID or self.is_vip(uid) or self.until(uid) > time.time():
+        if uid == ADMIN_ID or self.until(uid) > time.time():
             return True
         self.touch(uid)
         trial = self.db.execute('SELECT trial FROM accounts WHERE uid=?', (uid,)).fetchone()[0]
         return trial is None or (draft is not None and trial == draft.get('post_id'))
 
     def consume_trial(self, uid, draft):
-        if uid in ADMIN_ID or self.is_vip(uid) or self.until(uid) > time.time():
+        if uid == ADMIN_ID or self.until(uid) > time.time():
             return
         self.touch(uid)
         with self.db:
